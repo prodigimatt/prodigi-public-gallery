@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1511">
+<title>BYBRAZIER · Prodigi Visuals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap">
+<link rel="stylesheet" href="gallery.css">
+<script type="module" src="gallery.js"></script>
+</head>
+<body>
+<header>
+  <h1>BYBRAZIER</h1>
+  <p class="credit">Prodigi Visuals</p>
+  <p id="count" hidden></p>
+  <button id="cover" class="cover" type="button" aria-label="Open cover photograph" hidden><img alt=""></button>
+</header>
+<nav aria-label="Gallery filters" hidden>
+  <button id="all" type="button" aria-pressed="true">All</button>
+  <button id="favorites" type="button" aria-pressed="false">♡ Favorites</button>
+  <a id="collection" hidden>Download all</a>
+</nav>
+<main>
+  <section aria-labelledby="section-title">
+    <h2 id="section-title">Photographs</h2>
+    <div id="photos"></div>
+    <p id="empty" role="status">Photos will appear here when the collection is available.</p>
+  </section>
+</main>
+<dialog aria-label="Photo viewer">
+  <div class="toolbar">
+    <span id="position"></span>
+    <button id="play" type="button">Play slideshow</button>
+    <button id="zoom" type="button" aria-pressed="false">Zoom</button>
+    <button id="close" type="button" autofocus>Close</button>
+  </div>
+  <div class="stage">
+    <button id="previous" type="button" aria-label="Previous photograph">‹</button>
+    <img id="current" alt="">
+    <button id="next" type="button" aria-label="Next photograph">›</button>
+  </div>
+  <div class="viewer-actions">
+    <button id="favorite" type="button" aria-pressed="false">♡ Favorite</button>
+    <a id="download" download>Download original</a>
+  </div>
+</dialog>
+</body>
+</html>

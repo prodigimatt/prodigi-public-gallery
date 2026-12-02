@@ -1,0 +1,153 @@
+import { photos, collectionUrl } from './photos.js';
+
+const get = (id) => document.getElementById(id);
+const gallery = get('photos');
+const viewer = document.querySelector('dialog');
+const current = get('current');
+const storageKey = 'bybrazier-favorites';
+let saved = [];
+try {
+  saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+} catch {
+  // The viewer still works when local storage is unavailable.
+}
+const favorites = new Set(Array.isArray(saved) ? saved : []);
+let visible = photos;
+let favoritesOnly = false;
+let index = 0;
+let slideshow;
+
+function tile(photo) {
+  const button = document.createElement('button');
+  button.className = 'tile';
+  button.style.flexGrow = photo.width / photo.height;
+  button.style.flexBasis = '0';
+  const image = new Image();
+  image.src = photo.preview;
+  image.alt = photo.alt;
+  image.loading = 'lazy';
+  button.append(image);
+  button.addEventListener('click', () => openPhoto(visible.indexOf(photo)));
+  return button;
+}
+
+function render() {
+  visible = favoritesOnly ? photos.filter(({ id }) => favorites.has(id)) : photos;
+  get('all').setAttribute('aria-pressed', String(!favoritesOnly));
+  get('favorites').setAttribute('aria-pressed', String(favoritesOnly));
+  get('favorites').textContent = `♡ Favorites ${favorites.size}`;
+  get('section-title').textContent = favoritesOnly ? 'Favorites' : 'Photographs';
+  get('empty').hidden = visible.length > 0;
+  if (favoritesOnly) get('empty').textContent = 'Your favorite photographs will appear here.';
+  gallery.replaceChildren();
+
+  const width = gallery.clientWidth;
+  const rowHeight = width < 600 ? 175 : 285;
+  let row = [];
+  let ratio = 0;
+  visible.forEach((photo, position) => {
+    row.push(photo);
+    ratio += photo.width / photo.height;
+    const available = width - (row.length - 1) * 4;
+    const filled = ratio * rowHeight >= available;
+    if (!filled && position < visible.length - 1) return;
+    const element = document.createElement('div');
+    element.className = 'row';
+    element.style.height = `${Math.min(available / ratio, rowHeight * 1.45)}px`;
+    if (!filled) element.style.width = `${ratio * rowHeight + (row.length - 1) * 4}px`;
+    if (!filled) element.style.height = `${rowHeight}px`;
+    element.append(...row.map(tile));
+    gallery.append(element);
+    row = [];
+    ratio = 0;
+  });
+}
+
+function showPhoto(position) {
+  index = (position + visible.length) % visible.length;
+  const photo = visible[index];
+  current.src = photo.preview;
+  current.alt = photo.alt;
+  current.classList.remove('zoomed');
+  get('zoom').setAttribute('aria-pressed', 'false');
+  get('position').textContent = `${index + 1} / ${visible.length}`;
+  get('favorite').setAttribute('aria-pressed', String(favorites.has(photo.id)));
+  get('download').href = photo.original;
+}
+
+function openPhoto(position) {
+  showPhoto(position);
+  viewer.showModal();
+}
+
+get('all').onclick = () => { favoritesOnly = false; render(); };
+get('favorites').onclick = () => { favoritesOnly = true; render(); };
+get('previous').onclick = () => showPhoto(index - 1);
+get('next').onclick = () => showPhoto(index + 1);
+get('close').onclick = () => viewer.close();
+get('zoom').onclick = () => {
+  get('zoom').setAttribute('aria-pressed', String(current.classList.toggle('zoomed')));
+};
+get('favorite').onclick = () => {
+  const { id } = visible[index];
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  get('favorite').setAttribute('aria-pressed', String(favorites.has(id)));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...favorites]));
+  } catch {
+    // Favorites remain available until the page closes.
+  }
+};
+
+function stopSlideshow() {
+  clearInterval(slideshow);
+  slideshow = undefined;
+  get('play').textContent = 'Play slideshow';
+}
+get('play').onclick = () => {
+  if (slideshow) {
+    stopSlideshow();
+    return;
+  }
+  slideshow = setInterval(() => showPhoto(index + 1), 3500);
+  get('play').textContent = 'Pause slideshow';
+};
+viewer.addEventListener('close', () => {
+  stopSlideshow();
+  if (favoritesOnly && !favorites.has(visible[index].id)) render();
+  else get('favorites').textContent = `♡ Favorites ${favorites.size}`;
+});
+viewer.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') showPhoto(index - 1);
+  if (event.key === 'ArrowRight') showPhoto(index + 1);
+});
+
+if (photos.length) {
+  const cover = get('cover');
+  const image = cover.querySelector('img');
+  image.src = photos[0].preview;
+  image.alt = photos[0].alt;
+  cover.hidden = false;
+  cover.onclick = () => {
+    if (favoritesOnly) {
+      favoritesOnly = false;
+      render();
+    }
+    openPhoto(0);
+  };
+  get('count').textContent = `${photos.length} photographs`;
+  get('count').hidden = false;
+  document.querySelector('nav').hidden = false;
+  if (collectionUrl) {
+    get('collection').hidden = false;
+    get('collection').href = collectionUrl;
+  }
+  render();
+  let previousWidth = gallery.clientWidth;
+  new ResizeObserver(() => {
+    if (gallery.clientWidth === previousWidth || viewer.open) return;
+    previousWidth = gallery.clientWidth;
+    render();
+  }).observe(gallery);
+}
