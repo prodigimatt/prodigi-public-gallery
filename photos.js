@@ -705,8 +705,8 @@ export const photos = [
   },
   {
     "id": "_PMD9878-2",
-    "preview": "dropbox-preview-_PMD9878-2.JPG",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9878-2.JPG",
+    "preview": "dropbox-preview-_PMD9878-2.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9878-2.jpg",
     "alt": "BYBRAZIER photograph _PMD9878-2",
     "width": 766,
     "height": 1150
