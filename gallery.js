@@ -1,4 +1,4 @@
-import { photos, collectionUrl } from './photos.js';
+import { photos, collectionUrl } from './photos.js?v=dropbox';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
@@ -136,8 +136,6 @@ if (photos.length) {
     }
     openPhoto(0);
   };
-  get('count').textContent = `${photos.length} photographs`;
-  get('count').hidden = false;
   document.querySelector('nav').hidden = false;
   if (collectionUrl) {
     get('collection').hidden = false;
