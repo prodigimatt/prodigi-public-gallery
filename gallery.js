@@ -66,13 +66,16 @@ function render() {
 function showPhoto(position) {
   index = (position + visible.length) % visible.length;
   const photo = visible[index];
-  current.src = photo.preview;
+  current.src = photo.original || photo.preview;
   current.alt = photo.alt;
   current.classList.remove('zoomed');
   get('zoom').setAttribute('aria-pressed', 'false');
   get('position').textContent = `${index + 1} / ${visible.length}`;
   get('favorite').setAttribute('aria-pressed', String(favorites.has(photo.id)));
-  get('download').href = photo.original;
+  const download = get('download');
+  download.hidden = !photo.original;
+  if (photo.original) download.href = photo.original;
+  else download.removeAttribute('href');
 }
 
 function openPhoto(position) {
