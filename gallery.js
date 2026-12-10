@@ -1,4 +1,4 @@
-import { photos, collectionUrl } from './photos.js?v=dropbox';
+import { photos, collectionUrl } from './photos.js?v=originals';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
