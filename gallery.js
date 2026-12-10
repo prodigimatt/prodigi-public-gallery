@@ -17,15 +17,25 @@ let favoritesOnly = false;
 let index = 0;
 let slideshow;
 
-function tile(photo) {
+function loadPhoto(image, photo, preferOriginal) {
+  const original = preferOriginal && photo.original;
+  image.onerror = original ? () => {
+    image.onerror = null;
+    image.src = photo.preview;
+  } : null;
+  image.src = original || photo.preview;
+}
+
+function tile(photo, tileWidth, tileHeight) {
   const button = document.createElement('button');
   button.className = 'tile';
   button.style.flexGrow = photo.width / photo.height;
   button.style.flexBasis = '0';
   const image = new Image();
-  image.src = photo.preview;
   image.alt = photo.alt;
   image.loading = 'lazy';
+  const density = window.devicePixelRatio || 1;
+  loadPhoto(image, photo, tileWidth * density > photo.width || tileHeight * density > photo.height);
   button.append(image);
   button.addEventListener('click', () => openPhoto(visible.indexOf(photo)));
   return button;
@@ -56,7 +66,9 @@ function render() {
     element.style.height = `${Math.min(available / ratio, rowHeight * 1.45)}px`;
     if (!filled) element.style.width = `${ratio * rowHeight + (row.length - 1) * 4}px`;
     if (!filled) element.style.height = `${rowHeight}px`;
-    element.append(...row.map(tile));
+    const height = filled ? Math.min(available / ratio, rowHeight * 1.45) : rowHeight;
+    const widthPerRatio = filled ? available / ratio : rowHeight;
+    element.append(...row.map(photo => tile(photo, widthPerRatio * photo.width / photo.height, height)));
     gallery.append(element);
     row = [];
     ratio = 0;
@@ -66,7 +78,7 @@ function render() {
 function showPhoto(position) {
   index = (position + visible.length) % visible.length;
   const photo = visible[index];
-  current.src = photo.original || photo.preview;
+  loadPhoto(current, photo, true);
   current.alt = photo.alt;
   current.classList.remove('zoomed');
   get('zoom').setAttribute('aria-pressed', 'false');
@@ -129,7 +141,7 @@ viewer.addEventListener('keydown', (event) => {
 if (photos.length) {
   const cover = get('cover');
   const image = cover.querySelector('img');
-  image.src = photos[0].preview;
+  loadPhoto(image, photos[0], true);
   image.alt = photos[0].alt;
   cover.hidden = false;
   cover.onclick = () => {
