@@ -57,8 +57,18 @@ for (const event of ['play', 'pause', 'ended', 'error']) {
 }
 musicToggle.onclick = () => {
   soundChosen = true;
-  if (galleryAudio.paused) galleryAudio.play().catch(updateSoundControl);
-  else galleryAudio.pause();
+  if (!galleryAudio.paused) {
+    galleryAudio.pause();
+    return;
+  }
+  function seekRandomly() {
+    if (Number.isFinite(galleryAudio.duration) && galleryAudio.duration > 1) {
+      galleryAudio.currentTime = 1 + Math.random() * (galleryAudio.duration - 1);
+    }
+  }
+  if (galleryAudio.readyState >= 1) seekRandomly();
+  else galleryAudio.addEventListener('loadedmetadata', seekRandomly, { once: true });
+  galleryAudio.play().catch(updateSoundControl);
 };
 get('full-gallery-link').addEventListener('click', () => {
   if (!soundChosen && galleryAudio.paused) galleryAudio.play().catch(updateSoundControl);
