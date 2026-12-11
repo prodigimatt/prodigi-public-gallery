@@ -44,6 +44,7 @@ let slideshow;
 
 const musicToggle = get('music-toggle');
 const galleryAudio = get('gallery-audio');
+let soundChosen = false;
 
 function updateSoundControl() {
   const playing = !galleryAudio.paused && !galleryAudio.ended && !galleryAudio.error;
@@ -55,9 +56,13 @@ for (const event of ['play', 'pause', 'ended', 'error']) {
   galleryAudio.addEventListener(event, updateSoundControl);
 }
 musicToggle.onclick = () => {
+  soundChosen = true;
   if (galleryAudio.paused) galleryAudio.play().catch(updateSoundControl);
   else galleryAudio.pause();
 };
+get('full-gallery-link').addEventListener('click', () => {
+  if (!soundChosen && galleryAudio.paused) galleryAudio.play().catch(updateSoundControl);
+});
 updateSoundControl();
 
 function loadPhoto(image, photo, preferOriginal) {

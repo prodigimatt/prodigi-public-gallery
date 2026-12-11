@@ -7,7 +7,7 @@
 <title>BYBRAZIER · Prodigi Media</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="gallery.css?v=sound-control">
-<script type="module" src="gallery.js?v=sound-control"></script>
+<script type="module" src="gallery.js?v=sound-autoplay"></script>
 </head>
 <body>
 <header>
@@ -43,7 +43,7 @@
   <button id="music-toggle" type="button" aria-label="Gallery sound" aria-pressed="false">
     Sound <span id="music-state">off</span>
   </button>
-  <audio id="gallery-audio" loop preload="none" hidden>
+  <audio id="gallery-audio" autoplay loop preload="none" hidden>
     <source src="https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-soundtrack/the-1975-mix.m4a" type="audio/mp4">
   </audio>
 </aside>
