@@ -24,7 +24,7 @@ const highlightIds = [
   '_PMD9867',
   '_PMD9897',
   '_PMD0326',
-  'film-scan15',
+  '_PMD0200',
 ];
 const highlights = highlightIds.map(id => photos.find(photo => photo.id === id)).filter(Boolean);
 let fullGallery = false;
