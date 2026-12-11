@@ -43,16 +43,22 @@ let index = 0;
 let slideshow;
 
 const musicToggle = get('music-toggle');
-const musicPlayer = get('music-player');
 const galleryAudio = get('gallery-audio');
+
+function updateSoundControl() {
+  const playing = !galleryAudio.paused && !galleryAudio.ended && !galleryAudio.error;
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  get('music-state').textContent = playing ? 'on' : 'off';
+}
+
+for (const event of ['play', 'pause', 'ended', 'error']) {
+  galleryAudio.addEventListener(event, updateSoundControl);
+}
 musicToggle.onclick = () => {
-  const opening = musicPlayer.hidden;
-  musicPlayer.hidden = !opening;
-  musicToggle.setAttribute('aria-expanded', String(opening));
-  musicToggle.textContent = opening ? 'Close music player' : 'Listen to The 1975';
-  if (opening) galleryAudio.play().catch(() => {});
+  if (galleryAudio.paused) galleryAudio.play().catch(updateSoundControl);
   else galleryAudio.pause();
 };
+updateSoundControl();
 
 function loadPhoto(image, photo, preferOriginal) {
   const original = preferOriginal && photo.original;

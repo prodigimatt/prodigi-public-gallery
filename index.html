@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#fffefb">
 <title>BYBRAZIER · Prodigi Media</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="gallery.css?v=audio-mix">
-<script type="module" src="gallery.js?v=audio-mix"></script>
+<link rel="stylesheet" href="gallery.css?v=sound-control">
+<script type="module" src="gallery.js?v=sound-control"></script>
 </head>
 <body>
 <header>
@@ -40,12 +40,12 @@
   </section>
 </main>
 <aside class="soundtrack" aria-label="Gallery soundtrack">
-  <button id="music-toggle" type="button" aria-expanded="true" aria-controls="music-player">Close music player</button>
-  <div id="music-player">
-    <audio id="gallery-audio" aria-label="The 1975 mix" controls autoplay loop preload="none">
-      <source src="https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-soundtrack/the-1975-mix.m4a" type="audio/mp4">
-    </audio>
-  </div>
+  <button id="music-toggle" type="button" aria-label="Gallery sound" aria-pressed="false">
+    Sound <span id="music-state">off</span>
+  </button>
+  <audio id="gallery-audio" autoplay loop preload="none" hidden>
+    <source src="https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-soundtrack/the-1975-mix.m4a" type="audio/mp4">
+  </audio>
 </aside>
 <dialog aria-label="Photo viewer">
   <div class="toolbar">
