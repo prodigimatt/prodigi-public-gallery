@@ -2,6 +2,7 @@ import { photos, collectionUrl } from './photos.js?v=film-selection';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
+const navigation = document.querySelector('nav');
 const viewer = document.querySelector('dialog');
 const current = get('current');
 const storageKey = 'bybrazier-favorites';
@@ -13,7 +14,19 @@ try {
 }
 const savedIds = new Set(Array.isArray(saved) ? saved : []);
 const favorites = new Set(photos.map(({ id }) => id).filter(id => savedIds.has(id)));
-let visible = photos;
+const highlightIds = [
+  '_PMD0005',
+  '_PMD0085-Edit',
+  '_PMD0142',
+  'film-scan6',
+  '_PMD9847',
+  '_PMD9897',
+  '_PMD0326',
+  'film-scan17',
+];
+const highlights = highlightIds.map(id => photos.find(photo => photo.id === id)).filter(Boolean);
+let fullGallery = false;
+let visible = [];
 const filters = {
   all: 'Photographs',
   green: 'Green Cardigan',
@@ -51,16 +64,16 @@ function tile(photo, tileWidth, tileHeight) {
 }
 
 function render() {
-  visible = photos.filter(photo => {
+  visible = fullGallery ? photos.filter(photo => {
     if (filter === 'all') return true;
     if (filter === 'favorites') return favorites.has(photo.id);
     return photo.group === filter;
-  });
+  }) : highlights;
   for (const key of Object.keys(filters)) {
     get(key).setAttribute('aria-pressed', String(key === filter));
   }
   get('favorites').textContent = `♡ Favorites ${favorites.size}`;
-  get('section-title').textContent = filters[filter];
+  get('section-title').textContent = fullGallery ? filters[filter] : 'Highlights';
   const empty = get('empty');
   empty.hidden = visible.length > 0;
   empty.textContent = filter === 'favorites'
@@ -72,12 +85,13 @@ function render() {
   const rowHeight = width < 600 ? 175 : 285;
   let row = [];
   let ratio = 0;
-  visible.forEach((photo, position) => {
+  const gridPhotos = fullGallery ? visible : visible.filter(photo => photo !== photos[0]);
+  gridPhotos.forEach((photo, position) => {
     row.push(photo);
     ratio += photo.width / photo.height;
     const available = width - (row.length - 1) * 4;
     const filled = ratio * rowHeight >= available;
-    if (!filled && position < visible.length - 1) return;
+    if (!filled && position < gridPhotos.length - 1) return;
     const element = document.createElement('div');
     element.className = 'row';
     element.style.height = `${Math.min(available / ratio, rowHeight * 1.45)}px`;
@@ -117,7 +131,7 @@ for (const key of Object.keys(filters)) {
     filter = key;
     render();
     const heading = get('section-title');
-    const offset = document.querySelector('nav').offsetHeight + 8;
+    const offset = navigation.offsetHeight + 8;
     const top = heading.getBoundingClientRect().top;
     if (top < offset) window.scrollBy({ top: top - offset, behavior: 'instant' });
   };
@@ -168,20 +182,26 @@ if (photos.length) {
   const image = cover.querySelector('img');
   loadPhoto(image, photos[0], true);
   image.alt = photos[0].alt;
-  cover.hidden = false;
-  cover.onclick = () => {
-    if (filter !== 'all') {
-      filter = 'all';
-      render();
-    }
-    openPhoto(0);
-  };
-  document.querySelector('nav').hidden = false;
+  cover.onclick = () => openPhoto(visible.indexOf(photos[0]));
   if (collectionUrl) {
     get('collection').hidden = false;
     get('collection').href = collectionUrl;
   }
-  render();
+  function showPage(navigated = false) {
+    if (viewer.open) viewer.close();
+    fullGallery = location.hash === '#full-gallery';
+    filter = 'all';
+    cover.hidden = fullGallery;
+    navigation.hidden = !fullGallery;
+    get('full-gallery-link').hidden = fullGallery;
+    render();
+    if (navigated || fullGallery) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      get('section-title').focus({ preventScroll: true });
+    }
+  }
+  window.addEventListener('hashchange', () => showPage(true));
+  showPage();
   let previousWidth = gallery.clientWidth;
   new ResizeObserver(() => {
     if (gallery.clientWidth === previousWidth || viewer.open) return;

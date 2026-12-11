@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#1b1511">
 <title>BYBRAZIER · Prodigi Visuals</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap">
-<link rel="stylesheet" href="gallery.css?v=film-outfits">
-<script type="module" src="gallery.js?v=film-selection"></script>
+<link rel="stylesheet" href="gallery.css?v=highlights">
+<script type="module" src="gallery.js?v=highlights"></script>
 </head>
 <body>
 <header>
@@ -16,6 +16,7 @@
   <button id="cover" class="cover" type="button" aria-label="Open cover photograph" hidden><img alt=""></button>
 </header>
 <nav aria-label="Gallery filters" hidden>
+  <a id="back-to-highlights" href="#highlights">Back to highlights</a>
   <button id="all" type="button" aria-pressed="true">All</button>
   <button id="green" type="button" aria-pressed="false">Green Cardigan</button>
   <button id="cream" type="button" aria-pressed="false">Cream Sweater</button>
@@ -26,7 +27,10 @@
 </nav>
 <main>
   <section aria-labelledby="section-title">
-    <h2 id="section-title">Photographs</h2>
+    <div class="section-heading">
+      <h2 id="section-title" tabindex="-1">Highlights</h2>
+      <a id="full-gallery-link" href="#full-gallery" hidden>View full gallery</a>
+    </div>
     <div id="photos"></div>
     <p id="empty" role="status">Photos will appear here when the collection is available.</p>
   </section>
