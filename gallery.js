@@ -44,59 +44,14 @@ let slideshow;
 
 const musicToggle = get('music-toggle');
 const musicPlayer = get('music-player');
-let musicController;
-let spotifyUnavailable = false;
-
-function showMusic(open) {
-  musicPlayer.hidden = !open;
-  musicToggle.setAttribute('aria-expanded', String(open));
-  musicToggle.textContent = open ? 'Close music player' : 'Listen to The 1975';
-}
-
-function showSpotifyFallback() {
-  const player = document.createElement('iframe');
-  player.src = 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO1X6Ic8';
-  player.title = 'This Is The 1975 on Spotify';
-  player.allow = 'autoplay; encrypted-media';
-  player.referrerPolicy = 'strict-origin-when-cross-origin';
-  musicPlayer.replaceChildren(player);
-}
-
-window.onSpotifyIframeApiReady = (api) => {
-  const mount = document.createElement('div');
-  musicPlayer.replaceChildren(mount);
-  api.createController(mount, {
-    uri: 'spotify:playlist:37i9dQZF1DZ06evO1X6Ic8',
-    width: '100%',
-    height: 152,
-  }, (controller) => {
-    musicController = controller;
-    controller.addListener('ready', () => {
-      if (!musicPlayer.hidden) controller.play();
-    });
-  });
-};
-
-const spotifyScript = document.createElement('script');
-spotifyScript.src = 'https://open.spotify.com/embed/iframe-api/v1';
-spotifyScript.async = true;
-spotifyScript.onerror = () => {
-  spotifyUnavailable = true;
-  if (!musicPlayer.hidden) showSpotifyFallback();
-};
-showMusic(true);
-document.head.append(spotifyScript);
-
+const galleryAudio = get('gallery-audio');
 musicToggle.onclick = () => {
   const opening = musicPlayer.hidden;
-  showMusic(opening);
-  if (musicController) {
-    if (opening) musicController.play();
-    else musicController.pause();
-  } else if (spotifyUnavailable) {
-    if (opening) showSpotifyFallback();
-    else musicPlayer.replaceChildren();
-  }
+  musicPlayer.hidden = !opening;
+  musicToggle.setAttribute('aria-expanded', String(opening));
+  musicToggle.textContent = opening ? 'Close music player' : 'Listen to The 1975';
+  if (opening) galleryAudio.play().catch(() => {});
+  else galleryAudio.pause();
 };
 
 function loadPhoto(image, photo, preferOriginal) {

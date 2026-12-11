@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#fffefb">
 <title>BYBRAZIER · Prodigi Media</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="gallery.css?v=logo-home">
-<script type="module" src="gallery.js?v=autoplay"></script>
+<link rel="stylesheet" href="gallery.css?v=audio-mix">
+<script type="module" src="gallery.js?v=audio-mix"></script>
 </head>
 <body>
 <header>
@@ -40,8 +40,12 @@
   </section>
 </main>
 <aside class="soundtrack" aria-label="Gallery soundtrack">
-  <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-player">Listen to The 1975</button>
-  <div id="music-player" hidden></div>
+  <button id="music-toggle" type="button" aria-expanded="true" aria-controls="music-player">Close music player</button>
+  <div id="music-player">
+    <audio id="gallery-audio" aria-label="The 1975 mix" controls autoplay loop preload="none">
+      <source src="https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-soundtrack/the-1975-mix.m4a" type="audio/mp4">
+    </audio>
+  </div>
 </aside>
 <dialog aria-label="Photo viewer">
   <div class="toolbar">
