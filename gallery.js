@@ -1,4 +1,4 @@
-import { photos, collectionUrl } from './photos.js?v=restored-originals';
+import { photos } from './photos.js?v=restored-originals';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
@@ -47,17 +47,10 @@ const musicPlayer = get('music-player');
 musicToggle.onclick = () => {
   const opening = musicPlayer.hidden;
   if (opening) {
-    const url = new URL('https://www.youtube-nocookie.com/embed/4PgOJwUCdIc');
-    url.search = new URLSearchParams({
-      autoplay: '1',
-      playsinline: '1',
-      rel: '0',
-      playlist: 'Bimd2nZirT4,CHk5SWVO4p8,FSnAllHtG70,J97KKqoS-iw',
-    });
     const player = document.createElement('iframe');
-    player.src = url.href;
-    player.title = 'The 1975 gallery soundtrack';
-    player.allow = 'autoplay; encrypted-media; picture-in-picture';
+    player.src = 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO1X6Ic8';
+    player.title = 'This Is The 1975 on Spotify';
+    player.allow = 'autoplay; encrypted-media';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     musicPlayer.append(player);
   } else {
@@ -241,22 +234,10 @@ if (photos.length) {
   }
 
   highlightPlay.onclick = () => highlightTimer ? pauseHighlights() : playHighlights();
-  get('highlight-previous').onclick = () => {
-    pauseHighlights();
-    showHighlight(highlightIndex - 1);
-  };
-  get('highlight-next').onclick = () => {
-    pauseHighlights();
-    showHighlight(highlightIndex + 1);
-  };
   cover.onclick = () => {
     pauseHighlights();
     openPhoto(highlightIndex);
   };
-  if (collectionUrl) {
-    get('collection').hidden = false;
-    get('collection').href = collectionUrl;
-  }
   function showPage(navigated = false) {
     if (viewer.open) viewer.close();
     fullGallery = location.hash === '#full-gallery';

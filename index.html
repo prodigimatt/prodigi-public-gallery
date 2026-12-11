@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#fffefb">
 <title>BYBRAZIER · Prodigi Media</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="gallery.css?v=slideshow">
-<script type="module" src="gallery.js?v=slideshow"></script>
+<link rel="stylesheet" href="gallery.css?v=full-download">
+<script type="module" src="gallery.js?v=full-download"></script>
 </head>
 <body>
 <header>
@@ -19,9 +19,7 @@
   <div id="highlight-slideshow" class="highlight-slideshow" aria-label="Photo highlights" hidden>
     <button id="cover" class="cover" type="button" aria-label="Open highlight photograph"><img alt=""></button>
     <div class="highlight-controls">
-      <button id="highlight-previous" type="button" aria-label="Previous highlight">Previous</button>
       <span id="highlight-position"></span>
-      <button id="highlight-next" type="button" aria-label="Next highlight">Next</button>
       <button id="highlight-play" type="button">Pause</button>
     </div>
   </div>
@@ -34,11 +32,13 @@
   <button id="details" type="button" aria-pressed="false">Hat Details</button>
   <button id="film" type="button" aria-pressed="false">Film Photos</button>
   <button id="favorites" type="button" aria-pressed="false">♡ Favorites</button>
-  <a id="collection" hidden>Download all</a>
 </nav>
 <main id="full-gallery-content" hidden>
   <section aria-labelledby="section-title">
-    <h2 id="section-title" tabindex="-1">Photographs</h2>
+    <div class="section-heading">
+      <h2 id="section-title" tabindex="-1">Photographs</h2>
+      <a id="collection" href="https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-full-gallery/BYBRAZIER-Full-Gallery.zip">Download all photos (1.5 GB ZIP)</a>
+    </div>
     <div id="photos"></div>
     <p id="empty" role="status">Photos will appear here when the collection is available.</p>
   </section>
