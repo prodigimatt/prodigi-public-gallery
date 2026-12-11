@@ -1,4 +1,4 @@
-import { photos, collectionUrl } from './photos.js?v=film-outfits';
+import { photos, collectionUrl } from './photos.js?v=film-selection';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
@@ -11,7 +11,8 @@ try {
 } catch {
   // The viewer still works when local storage is unavailable.
 }
-const favorites = new Set(Array.isArray(saved) ? saved : []);
+const savedIds = new Set(Array.isArray(saved) ? saved : []);
+const favorites = new Set(photos.map(({ id }) => id).filter(id => savedIds.has(id)));
 let visible = photos;
 const filters = {
   all: 'Photographs',

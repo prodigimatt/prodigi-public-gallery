@@ -1123,24 +1123,6 @@ export const photos = [
     "width": 762,
     "height": 1150,
     "group": "film"
-  },
-  {
-    "id": "film-scan22",
-    "preview": "film/Scan22-preview.jpg",
-    "original": "film/Scan22.jpg",
-    "alt": "BYBRAZIER film scan 22",
-    "width": 1150,
-    "height": 762,
-    "group": "film"
-  },
-  {
-    "id": "film-scan23",
-    "preview": "film/Scan23-preview.jpg",
-    "original": "film/Scan23.jpg",
-    "alt": "BYBRAZIER film scan 23",
-    "width": 1150,
-    "height": 762,
-    "group": "film"
   }
 ];
 export const collectionUrl = '';
