@@ -21,7 +21,7 @@ h1 { margin: 0; font-size: clamp(34px, 8.5vw, 84px); line-height: 1.05; letter-s
 #count, #empty { color: var(--muted); }
 .cover { display: block; padding: 0; margin: clamp(28px, 6vw, 52px) auto 0; width: min(100%, 1000px); cursor: zoom-in; }
 .cover img { width: 100%; max-height: 74vh; object-fit: contain; display: block; }
-nav { position: sticky; top: 0; z-index: 2; display: flex; gap: 4px; align-items: center; padding: 8px 16px; border-bottom: 1px solid #3a2e26; background: #1b1511f5; }
+nav { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 8px 16px; border-bottom: 1px solid #3a2e26; background: #1b1511f5; }
 nav a { margin-left: auto; }
 nav button { border-radius: 999px; padding: 8px 12px; color: var(--muted); }
 nav button[aria-pressed="true"] { background: var(--raised); color: var(--text); }

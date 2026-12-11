@@ -1,4 +1,4 @@
-import { photos, collectionUrl } from './photos.js?v=originals';
+import { photos, collectionUrl } from './photos.js?v=film-outfits';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
@@ -13,7 +13,15 @@ try {
 }
 const favorites = new Set(Array.isArray(saved) ? saved : []);
 let visible = photos;
-let favoritesOnly = false;
+const filters = {
+  all: 'Photographs',
+  green: 'Green Cardigan',
+  cream: 'Cream Sweater',
+  details: 'Hat Details',
+  film: 'Film Photos',
+  favorites: 'Favorites',
+};
+let filter = 'all';
 let index = 0;
 let slideshow;
 
@@ -42,13 +50,21 @@ function tile(photo, tileWidth, tileHeight) {
 }
 
 function render() {
-  visible = favoritesOnly ? photos.filter(({ id }) => favorites.has(id)) : photos;
-  get('all').setAttribute('aria-pressed', String(!favoritesOnly));
-  get('favorites').setAttribute('aria-pressed', String(favoritesOnly));
+  visible = photos.filter(photo => {
+    if (filter === 'all') return true;
+    if (filter === 'favorites') return favorites.has(photo.id);
+    return photo.group === filter;
+  });
+  for (const key of Object.keys(filters)) {
+    get(key).setAttribute('aria-pressed', String(key === filter));
+  }
   get('favorites').textContent = `♡ Favorites ${favorites.size}`;
-  get('section-title').textContent = favoritesOnly ? 'Favorites' : 'Photographs';
-  get('empty').hidden = visible.length > 0;
-  if (favoritesOnly) get('empty').textContent = 'Your favorite photographs will appear here.';
+  get('section-title').textContent = filters[filter];
+  const empty = get('empty');
+  empty.hidden = visible.length > 0;
+  empty.textContent = filter === 'favorites'
+    ? 'Your favorite photographs will appear here.'
+    : 'Photos will appear here when this collection is available.';
   gallery.replaceChildren();
 
   const width = gallery.clientWidth;
@@ -95,8 +111,16 @@ function openPhoto(position) {
   viewer.showModal();
 }
 
-get('all').onclick = () => { favoritesOnly = false; render(); };
-get('favorites').onclick = () => { favoritesOnly = true; render(); };
+for (const key of Object.keys(filters)) {
+  get(key).onclick = () => {
+    filter = key;
+    render();
+    const heading = get('section-title');
+    const offset = document.querySelector('nav').offsetHeight + 8;
+    const top = heading.getBoundingClientRect().top;
+    if (top < offset) window.scrollBy({ top: top - offset, behavior: 'instant' });
+  };
+}
 get('previous').onclick = () => showPhoto(index - 1);
 get('next').onclick = () => showPhoto(index + 1);
 get('close').onclick = () => viewer.close();
@@ -130,7 +154,7 @@ get('play').onclick = () => {
 };
 viewer.addEventListener('close', () => {
   stopSlideshow();
-  if (favoritesOnly && !favorites.has(visible[index].id)) render();
+  if (filter === 'favorites' && !favorites.has(visible[index].id)) render();
   else get('favorites').textContent = `♡ Favorites ${favorites.size}`;
 });
 viewer.addEventListener('keydown', (event) => {
@@ -145,8 +169,8 @@ if (photos.length) {
   image.alt = photos[0].alt;
   cover.hidden = false;
   cover.onclick = () => {
-    if (favoritesOnly) {
-      favoritesOnly = false;
+    if (filter !== 'all') {
+      filter = 'all';
       render();
     }
     openPhoto(0);
