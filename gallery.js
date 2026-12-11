@@ -44,6 +44,7 @@ let slideshow;
 
 const musicToggle = get('music-toggle');
 const galleryAudio = get('gallery-audio');
+galleryAudio.volume = 0.45;
 let soundChosen = false;
 
 function updateSoundControl() {
