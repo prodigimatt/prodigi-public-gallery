@@ -59,7 +59,7 @@ dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 #favorite[aria-pressed="true"] { color: #e8c687; }
 
 .soundtrack { position: fixed; z-index: 3; right: 16px; bottom: 16px; }
-#music-toggle { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; min-height: 42px; padding: 7px 14px; background: var(--background); color: var(--text); font-size: .875rem; }
+#music-toggle { text-transform: uppercase; display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; min-height: 42px; padding: 7px 14px; background: var(--background); color: var(--text); font-size: .875rem; }
 #music-toggle:hover { border-color: var(--accent); }
 #music-state { min-width: 2ch; color: var(--muted); }
 #music-toggle[aria-pressed="true"] #music-state { color: var(--accent); }
