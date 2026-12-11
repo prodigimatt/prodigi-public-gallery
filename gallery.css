@@ -21,7 +21,11 @@ h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1; margin: 0;
 h1 { font-size: clamp(3.25rem, 9vw, 8rem); letter-spacing: -.035em; }
 .brand { position: relative; overflow: hidden; width: 54px; height: 60px; margin-bottom: 16px; }
 .brand img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.cover { display: block; justify-self: center; padding: 0; width: min(100%, 44svh); aspect-ratio: 2/3; cursor: zoom-in; background: var(--raised); }
+.highlight-slideshow { width: min(100%, 480px); min-width: 0; justify-self: center; }
+.cover { display: block; padding: 0; width: 100%; height: min(62svh, 580px); cursor: zoom-in; background: var(--raised); }
+.highlight-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; padding-top: 10px; font-size: .875rem; }
+.highlight-controls button { border: 1px solid var(--line); padding: 6px 9px; color: var(--accent); }
+.highlight-controls span { min-width: 4ch; text-align: center; color: var(--muted); }
 .cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
 #full-gallery-link { display: inline-block; margin-top: 24px; padding: 10px 16px; background: var(--accent); color: white; text-decoration: none; }
 #full-gallery-link:hover { background: #a0121a; }
@@ -39,7 +43,7 @@ h2 { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--l
 @media (max-width: 640px) {
   header { grid-template-columns: 1fr; }
   h1 { font-size: clamp(3.25rem, 13vw, 5rem); }
-  .cover { width: min(100%, 36svh); }
+  .cover { height: min(52svh, 460px); }
 }
 .row { display: flex; gap: 4px; margin-bottom: 4px; }
 .tile { min-width: 0; padding: 0; cursor: zoom-in; background: var(--raised); }
@@ -54,3 +58,8 @@ dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .stage img.zoomed { transform: scale(1.7); }
 .stage button { position: relative; z-index: 1; font-size: 32px; padding: 0 12px; }
 #favorite[aria-pressed="true"] { color: #e8c687; }
+
+.soundtrack { position: fixed; z-index: 3; right: 14px; bottom: 14px; display: grid; justify-items: end; gap: 6px; }
+#music-toggle { border: 1px solid var(--line); padding: 7px 11px; background: var(--background); color: var(--text); font-size: .875rem; }
+#music-toggle:hover { border-color: var(--accent); }
+#music-player iframe { display: block; width: min(320px, calc(100vw - 28px)); height: 200px; border: 0; }

@@ -1,0 +1,77 @@
+name: Build gallery download
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [photos.js, .github/workflows/gallery-download.yml]
+permissions:
+  contents: write
+concurrency:
+  group: bybrazier-gallery-download
+  cancel-in-progress: true
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble original photo archive
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          import json
+          import re
+          import subprocess
+          from urllib.parse import urlsplit
+          from zipfile import ZIP_STORED, ZipFile
+
+          source = Path('photos.js').read_text()
+          photos = json.loads(re.search(r'export const photos = (\[[\s\S]+?\]);', source)[1])
+          directory = Path('originals')
+          directory.mkdir()
+          release_prefix = '/prodigimatt/prodigi-public-gallery/releases/download/'
+
+          def original(photo):
+              url = photo['original']
+              parsed = urlsplit(url)
+              name = Path(parsed.path).name
+              if not re.fullmatch(r'[\w.-]+\.jpg', name, re.IGNORECASE):
+                  raise ValueError(f'Unexpected original filename: {name}')
+              if photo['group'] == 'film':
+                  path = Path('film') / name
+                  if url != path.as_posix():
+                      raise ValueError(f'Unexpected film path: {url}')
+                  return path, 'Film Photos/' + name
+              if (parsed.scheme, parsed.netloc) != ('https', 'github.com') or not parsed.path.startswith(release_prefix):
+                  raise ValueError(f'Unexpected release asset URL: {url}')
+              path = directory / name
+              subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
+                              '--retry', '4', '--max-time', '180', '--output', str(path), url], check=True)
+              return path, 'Digital Photos/' + name
+
+          with ThreadPoolExecutor(max_workers=8) as pool:
+              files = list(pool.map(original, photos))
+          if len({name for _, name in files}) != len(photos):
+              raise ValueError('Archive has duplicate paths')
+          with ZipFile('BYBRAZIER-Full-Gallery.zip', 'w', compression=ZIP_STORED) as archive:
+              for path, name in files:
+                  with path.open('rb') as file:
+                      if file.read(3) != bytes.fromhex('ffd8ff'):
+                          raise ValueError(f'Expected a JPEG: {path}')
+                  archive.write(path, name)
+          with ZipFile('BYBRAZIER-Full-Gallery.zip') as archive:
+              if archive.testzip() is not None or len(archive.namelist()) != len(photos):
+                  raise ValueError('Archive verification failed')
+          print(f'Zipped and verified {len(photos)} original photos')
+          PY
+      - name: Publish archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view bybrazier-full-gallery --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create bybrazier-full-gallery --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --title "BYBRAZIER Full Gallery" --latest=false \
+              --notes "Full-resolution digital and film photographs from the BYBRAZIER gallery."
+          fi
+          gh release upload bybrazier-full-gallery BYBRAZIER-Full-Gallery.zip --repo "$GITHUB_REPOSITORY" --clobber

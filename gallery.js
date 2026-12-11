@@ -1,9 +1,10 @@
-import { photos, collectionUrl } from './photos.js?v=film-selection';
+import { photos, collectionUrl } from './photos.js?v=restored-originals';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
 const navigation = document.querySelector('nav');
 const header = document.querySelector('header');
+const fullContent = get('full-gallery-content');
 const coverPhoto = photos.find(({ id }) => id === '_PMD9997') || photos[0];
 const viewer = document.querySelector('dialog');
 const current = get('current');
@@ -40,6 +41,32 @@ const filters = {
 let filter = 'all';
 let index = 0;
 let slideshow;
+
+const musicToggle = get('music-toggle');
+const musicPlayer = get('music-player');
+musicToggle.onclick = () => {
+  const opening = musicPlayer.hidden;
+  if (opening) {
+    const url = new URL('https://www.youtube-nocookie.com/embed/4PgOJwUCdIc');
+    url.search = new URLSearchParams({
+      autoplay: '1',
+      playsinline: '1',
+      rel: '0',
+      playlist: 'Bimd2nZirT4,CHk5SWVO4p8,FSnAllHtG70,J97KKqoS-iw',
+    });
+    const player = document.createElement('iframe');
+    player.src = url.href;
+    player.title = 'The 1975 gallery soundtrack';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    musicPlayer.append(player);
+  } else {
+    musicPlayer.replaceChildren();
+  }
+  musicPlayer.hidden = !opening;
+  musicToggle.setAttribute('aria-expanded', String(opening));
+  musicToggle.textContent = opening ? 'Close music player' : 'Listen to The 1975';
+};
 
 function loadPhoto(image, photo, preferOriginal) {
   const original = preferOriginal && photo.original;
@@ -87,13 +114,13 @@ function render() {
   const rowHeight = width < 600 ? 175 : 285;
   let row = [];
   let ratio = 0;
-  const gridPhotos = fullGallery ? visible : visible.filter(photo => photo !== coverPhoto);
-  gridPhotos.forEach((photo, position) => {
+  if (!fullGallery) return;
+  visible.forEach((photo, position) => {
     row.push(photo);
     ratio += photo.width / photo.height;
     const available = width - (row.length - 1) * 4;
     const filled = ratio * rowHeight >= available;
-    if (!filled && position < gridPhotos.length - 1) return;
+    if (!filled && position < visible.length - 1) return;
     const element = document.createElement('div');
     element.className = 'row';
     element.style.height = `${Math.min(available / ratio, rowHeight * 1.45)}px`;
@@ -182,8 +209,50 @@ viewer.addEventListener('keydown', (event) => {
 if (photos.length) {
   const cover = get('cover');
   const image = cover.querySelector('img');
-  image.alt = coverPhoto.alt;
-  cover.onclick = () => openPhoto(visible.indexOf(coverPhoto));
+  const highlightSlideshow = get('highlight-slideshow');
+  const highlightPlay = get('highlight-play');
+  let highlightIndex = 0;
+  let highlightTimer;
+
+  function showHighlight(nextIndex) {
+    highlightIndex = (nextIndex + highlights.length) % highlights.length;
+    const photo = highlights[highlightIndex];
+    image.alt = photo.alt;
+    image.src = photo.preview;
+    if (photo === coverPhoto && photo.original) {
+      const original = new Image();
+      original.src = photo.original;
+      original.decode().then(() => {
+        if (!fullGallery && highlights[highlightIndex] === photo) image.src = original.src;
+      }, () => {});
+    }
+    get('highlight-position').textContent = `${highlightIndex + 1} / ${highlights.length}`;
+  }
+
+  function pauseHighlights() {
+    clearInterval(highlightTimer);
+    highlightTimer = undefined;
+    highlightPlay.textContent = 'Play';
+  }
+
+  function playHighlights() {
+    highlightTimer = setInterval(() => showHighlight(highlightIndex + 1), 5000);
+    highlightPlay.textContent = 'Pause';
+  }
+
+  highlightPlay.onclick = () => highlightTimer ? pauseHighlights() : playHighlights();
+  get('highlight-previous').onclick = () => {
+    pauseHighlights();
+    showHighlight(highlightIndex - 1);
+  };
+  get('highlight-next').onclick = () => {
+    pauseHighlights();
+    showHighlight(highlightIndex + 1);
+  };
+  cover.onclick = () => {
+    pauseHighlights();
+    openPhoto(highlightIndex);
+  };
   if (collectionUrl) {
     get('collection').hidden = false;
     get('collection').href = collectionUrl;
@@ -192,22 +261,20 @@ if (photos.length) {
     if (viewer.open) viewer.close();
     fullGallery = location.hash === '#full-gallery';
     filter = 'all';
-    cover.hidden = fullGallery;
+    pauseHighlights();
+    highlightSlideshow.hidden = fullGallery;
+    fullContent.hidden = !fullGallery;
     header.classList.toggle('full-view', fullGallery);
-    if (!fullGallery && !image.hasAttribute('src')) {
-      image.src = coverPhoto.preview;
-      if (coverPhoto.original) {
-        const original = new Image();
-        original.src = coverPhoto.original;
-        original.decode().then(() => { image.src = original.src; }, () => {});
-      }
+    if (!fullGallery) {
+      showHighlight(0);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) playHighlights();
     }
     navigation.hidden = !fullGallery;
     get('full-gallery-link').hidden = fullGallery;
     render();
     if (navigated || fullGallery) {
       window.scrollTo({ top: 0, behavior: 'instant' });
-      get('section-title').focus({ preventScroll: true });
+      get(fullGallery ? 'section-title' : 'full-gallery-link').focus({ preventScroll: true });
     }
   }
   window.addEventListener('hashchange', () => showPage(true));

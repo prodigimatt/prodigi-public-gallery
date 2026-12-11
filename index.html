@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b1511">
+<meta name="theme-color" content="#fffefb">
 <title>BYBRAZIER · Prodigi Media</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="gallery.css?v=editorial">
-<script type="module" src="gallery.js?v=digital-highlight"></script>
+<link rel="stylesheet" href="gallery.css?v=slideshow">
+<script type="module" src="gallery.js?v=slideshow"></script>
 </head>
 <body>
 <header>
@@ -16,7 +16,15 @@
     <h1>BYBRAZIER</h1>
     <a id="full-gallery-link" href="#full-gallery" hidden>View full gallery</a>
   </div>
-  <button id="cover" class="cover" type="button" aria-label="Open cover photograph" hidden><img alt=""></button>
+  <div id="highlight-slideshow" class="highlight-slideshow" aria-label="Photo highlights" hidden>
+    <button id="cover" class="cover" type="button" aria-label="Open highlight photograph"><img alt=""></button>
+    <div class="highlight-controls">
+      <button id="highlight-previous" type="button" aria-label="Previous highlight">Previous</button>
+      <span id="highlight-position"></span>
+      <button id="highlight-next" type="button" aria-label="Next highlight">Next</button>
+      <button id="highlight-play" type="button">Pause</button>
+    </div>
+  </div>
 </header>
 <nav aria-label="Gallery filters" hidden>
   <a id="back-to-highlights" href="#highlights">Back to highlights</a>
@@ -28,13 +36,17 @@
   <button id="favorites" type="button" aria-pressed="false">♡ Favorites</button>
   <a id="collection" hidden>Download all</a>
 </nav>
-<main>
+<main id="full-gallery-content" hidden>
   <section aria-labelledby="section-title">
-    <h2 id="section-title" tabindex="-1">Highlights</h2>
+    <h2 id="section-title" tabindex="-1">Photographs</h2>
     <div id="photos"></div>
     <p id="empty" role="status">Photos will appear here when the collection is available.</p>
   </section>
 </main>
+<aside class="soundtrack" aria-label="Gallery soundtrack">
+  <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-player">Listen to The 1975</button>
+  <div id="music-player" hidden></div>
+</aside>
 <dialog aria-label="Photo viewer">
   <div class="toolbar">
     <span id="position"></span>

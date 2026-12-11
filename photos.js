@@ -146,7 +146,7 @@ export const photos = [
   {
     "id": "_PMD0087-Edit",
     "preview": "dropbox-preview-_PMD0087-Edit.jpg",
-    "original": "",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD0087-Edit.jpg",
     "alt": "BYBRAZIER photograph _PMD0087-Edit",
     "width": 766,
     "height": 1150,
@@ -776,7 +776,7 @@ export const photos = [
   {
     "id": "_PMD9873-2",
     "preview": "dropbox-preview-_PMD9873-2.jpg",
-    "original": "",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9873-2.jpg",
     "alt": "BYBRAZIER photograph _PMD9873-2",
     "width": 766,
     "height": 1150,
@@ -794,7 +794,7 @@ export const photos = [
   {
     "id": "_PMD9878-2",
     "preview": "dropbox-preview-_PMD9878-2.jpg",
-    "original": "",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9878-2.jpg",
     "alt": "BYBRAZIER photograph _PMD9878-2",
     "width": 766,
     "height": 1150,
