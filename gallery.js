@@ -44,21 +44,59 @@ let slideshow;
 
 const musicToggle = get('music-toggle');
 const musicPlayer = get('music-player');
+let musicController;
+let spotifyUnavailable = false;
+
+function showMusic(open) {
+  musicPlayer.hidden = !open;
+  musicToggle.setAttribute('aria-expanded', String(open));
+  musicToggle.textContent = open ? 'Close music player' : 'Listen to The 1975';
+}
+
+function showSpotifyFallback() {
+  const player = document.createElement('iframe');
+  player.src = 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO1X6Ic8';
+  player.title = 'This Is The 1975 on Spotify';
+  player.allow = 'autoplay; encrypted-media';
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  musicPlayer.replaceChildren(player);
+}
+
+window.onSpotifyIframeApiReady = (api) => {
+  const mount = document.createElement('div');
+  musicPlayer.replaceChildren(mount);
+  api.createController(mount, {
+    uri: 'spotify:playlist:37i9dQZF1DZ06evO1X6Ic8',
+    width: '100%',
+    height: 152,
+  }, (controller) => {
+    musicController = controller;
+    controller.addListener('ready', () => {
+      if (!musicPlayer.hidden) controller.play();
+    });
+  });
+};
+
+const spotifyScript = document.createElement('script');
+spotifyScript.src = 'https://open.spotify.com/embed/iframe-api/v1';
+spotifyScript.async = true;
+spotifyScript.onerror = () => {
+  spotifyUnavailable = true;
+  if (!musicPlayer.hidden) showSpotifyFallback();
+};
+showMusic(true);
+document.head.append(spotifyScript);
+
 musicToggle.onclick = () => {
   const opening = musicPlayer.hidden;
-  if (opening) {
-    const player = document.createElement('iframe');
-    player.src = 'https://open.spotify.com/embed/playlist/37i9dQZF1DZ06evO1X6Ic8';
-    player.title = 'This Is The 1975 on Spotify';
-    player.allow = 'autoplay; encrypted-media';
-    player.referrerPolicy = 'strict-origin-when-cross-origin';
-    musicPlayer.append(player);
-  } else {
-    musicPlayer.replaceChildren();
+  showMusic(opening);
+  if (musicController) {
+    if (opening) musicController.play();
+    else musicController.pause();
+  } else if (spotifyUnavailable) {
+    if (opening) showSpotifyFallback();
+    else musicPlayer.replaceChildren();
   }
-  musicPlayer.hidden = !opening;
-  musicToggle.setAttribute('aria-expanded', String(opening));
-  musicToggle.textContent = opening ? 'Close music player' : 'Listen to The 1975';
 };
 
 function loadPhoto(image, photo, preferOriginal) {
@@ -203,7 +241,6 @@ if (photos.length) {
   const cover = get('cover');
   const image = cover.querySelector('img');
   const highlightSlideshow = get('highlight-slideshow');
-  const highlightPlay = get('highlight-play');
   let highlightIndex = 0;
   let highlightTimer;
 
@@ -219,21 +256,19 @@ if (photos.length) {
         if (!fullGallery && highlights[highlightIndex] === photo) image.src = original.src;
       }, () => {});
     }
-    get('highlight-position').textContent = `${highlightIndex + 1} / ${highlights.length}`;
   }
 
   function pauseHighlights() {
     clearInterval(highlightTimer);
     highlightTimer = undefined;
-    highlightPlay.textContent = 'Play';
   }
 
   function playHighlights() {
+    if (highlightTimer || fullGallery || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     highlightTimer = setInterval(() => showHighlight(highlightIndex + 1), 5000);
-    highlightPlay.textContent = 'Pause';
   }
 
-  highlightPlay.onclick = () => highlightTimer ? pauseHighlights() : playHighlights();
+  viewer.addEventListener('close', playHighlights);
   cover.onclick = () => {
     pauseHighlights();
     openPhoto(highlightIndex);
@@ -248,7 +283,7 @@ if (photos.length) {
     header.classList.toggle('full-view', fullGallery);
     if (!fullGallery) {
       showHighlight(0);
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) playHighlights();
+      playHighlights();
     }
     navigation.hidden = !fullGallery;
     get('full-gallery-link').hidden = fullGallery;
