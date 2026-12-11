@@ -1,0 +1,26 @@
+name: Publish BYBRAZIER soundtrack
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-soundtrack.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 54916f795545f3bef25d8390b4e6359229640b1c
+      - name: Verify and publish the audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat soundtrack-source/part-* > the-1975-mix.m4a
+          echo "efb675328079ea82572eef21262e26cf2cb2698940232ce4d404614afba6c831  the-1975-mix.m4a" | sha256sum --check
+          if ! gh release view bybrazier-soundtrack --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create bybrazier-soundtrack --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "BYBRAZIER Soundtrack" --latest=false --notes "Audio mix for the BYBRAZIER photo gallery."
+          fi
+          gh release upload bybrazier-soundtrack the-1975-mix.m4a --repo "$GITHUB_REPOSITORY" --clobber
