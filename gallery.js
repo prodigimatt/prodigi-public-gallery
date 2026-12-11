@@ -3,6 +3,8 @@ import { photos, collectionUrl } from './photos.js?v=film-selection';
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
 const navigation = document.querySelector('nav');
+const header = document.querySelector('header');
+const coverPhoto = photos.find(({ id }) => id === '_PMD9997') || photos[0];
 const viewer = document.querySelector('dialog');
 const current = get('current');
 const storageKey = 'bybrazier-favorites';
@@ -15,7 +17,7 @@ try {
 const savedIds = new Set(Array.isArray(saved) ? saved : []);
 const favorites = new Set(photos.map(({ id }) => id).filter(id => savedIds.has(id)));
 const highlightIds = [
-  '_PMD0005',
+  coverPhoto?.id,
   '_PMD0085-Edit',
   '_PMD0142',
   'film-scan6',
@@ -85,7 +87,7 @@ function render() {
   const rowHeight = width < 600 ? 175 : 285;
   let row = [];
   let ratio = 0;
-  const gridPhotos = fullGallery ? visible : visible.filter(photo => photo !== photos[0]);
+  const gridPhotos = fullGallery ? visible : visible.filter(photo => photo !== coverPhoto);
   gridPhotos.forEach((photo, position) => {
     row.push(photo);
     ratio += photo.width / photo.height;
@@ -180,9 +182,8 @@ viewer.addEventListener('keydown', (event) => {
 if (photos.length) {
   const cover = get('cover');
   const image = cover.querySelector('img');
-  loadPhoto(image, photos[0], true);
-  image.alt = photos[0].alt;
-  cover.onclick = () => openPhoto(visible.indexOf(photos[0]));
+  image.alt = coverPhoto.alt;
+  cover.onclick = () => openPhoto(visible.indexOf(coverPhoto));
   if (collectionUrl) {
     get('collection').hidden = false;
     get('collection').href = collectionUrl;
@@ -192,6 +193,15 @@ if (photos.length) {
     fullGallery = location.hash === '#full-gallery';
     filter = 'all';
     cover.hidden = fullGallery;
+    header.classList.toggle('full-view', fullGallery);
+    if (!fullGallery && !image.hasAttribute('src')) {
+      image.src = coverPhoto.preview;
+      if (coverPhoto.original) {
+        const original = new Image();
+        original.src = coverPhoto.original;
+        original.decode().then(() => { image.src = original.src; }, () => {});
+      }
+    }
     navigation.hidden = !fullGallery;
     get('full-gallery-link').hidden = fullGallery;
     render();

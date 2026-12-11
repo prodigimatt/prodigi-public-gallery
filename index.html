@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1b1511">
-<title>BYBRAZIER · Prodigi Visuals</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap">
-<link rel="stylesheet" href="gallery.css?v=highlights">
-<script type="module" src="gallery.js?v=highlights"></script>
+<title>BYBRAZIER · Prodigi Media</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="gallery.css?v=editorial">
+<script type="module" src="gallery.js?v=editorial"></script>
 </head>
 <body>
 <header>
-  <h1>BYBRAZIER</h1>
-  <p class="credit">Prodigi Visuals</p>
+  <div class="hero-copy">
+    <div class="brand"><img src="prodigi-media-logo.png" alt="Prodigi Media" width="100" height="100"></div>
+    <h1>BYBRAZIER</h1>
+    <a id="full-gallery-link" href="#full-gallery" hidden>View full gallery</a>
+  </div>
   <button id="cover" class="cover" type="button" aria-label="Open cover photograph" hidden><img alt=""></button>
 </header>
 <nav aria-label="Gallery filters" hidden>
@@ -27,10 +30,7 @@
 </nav>
 <main>
   <section aria-labelledby="section-title">
-    <div class="section-heading">
-      <h2 id="section-title" tabindex="-1">Highlights</h2>
-      <a id="full-gallery-link" href="#full-gallery" hidden>View full gallery</a>
-    </div>
+    <h2 id="section-title" tabindex="-1">Highlights</h2>
     <div id="photos"></div>
     <p id="empty" role="status">Photos will appear here when the collection is available.</p>
   </section>
