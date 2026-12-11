@@ -20,11 +20,11 @@ const highlightIds = [
   coverPhoto?.id,
   '_PMD0085-Edit',
   '_PMD0142',
-  'film-scan6',
+  'film-scan11',
   '_PMD9847',
   '_PMD9897',
   '_PMD0326',
-  'film-scan17',
+  'film-scan15',
 ];
 const highlights = highlightIds.map(id => photos.find(photo => photo.id === id)).filter(Boolean);
 let fullGallery = false;
