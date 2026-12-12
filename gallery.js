@@ -1,4 +1,4 @@
-import { photos } from './photos.js?v=stair-clean';
+import { photos } from './photos.js?v=range-selection';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
@@ -19,7 +19,7 @@ const savedIds = new Set(Array.isArray(saved) ? saved : []);
 const favorites = new Set(photos.map(({ id }) => id).filter(id => savedIds.has(id)));
 const highlightIds = [
   coverPhoto?.id,
-  '_PMD0085-Edit',
+  '_PMD9818',
   '_PMD0142',
   'film-scan11',
   '_PMD9803',
