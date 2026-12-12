@@ -36,6 +36,159 @@ export const photos = [
     "group": "green"
   },
   {
+    "id": "_PMD0037",
+    "preview": "revisions/_PMD0037-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0037.jpg",
+    "alt": "BYBRAZIER photograph _PMD0037",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0039",
+    "preview": "revisions/_PMD0039-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0039.jpg",
+    "alt": "BYBRAZIER photograph _PMD0039",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0052-Edit",
+    "preview": "revisions/_PMD0052-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0052-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0052-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0065-Edit",
+    "preview": "revisions/_PMD0065-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0065-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0065-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0069-Edit",
+    "preview": "revisions/_PMD0069-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0069-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0069-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0072-Edit",
+    "preview": "revisions/_PMD0072-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0072-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0072-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0074-Edit",
+    "preview": "revisions/_PMD0074-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0074-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0074-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0077-Edit",
+    "preview": "revisions/_PMD0077-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0077-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0077-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0078-Edit",
+    "preview": "revisions/_PMD0078-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0078-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0078-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0079-Edit",
+    "preview": "revisions/_PMD0079-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0079-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0079-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0081-Edit",
+    "preview": "revisions/_PMD0081-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0081-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0081-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0082-Edit",
+    "preview": "revisions/_PMD0082-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0082-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0082-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0083-Edit",
+    "preview": "revisions/_PMD0083-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0083-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0083-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0085",
+    "preview": "revisions/_PMD0085-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0085.jpg",
+    "alt": "BYBRAZIER photograph _PMD0085",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0096",
+    "preview": "revisions/_PMD0096-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0096.jpg",
+    "alt": "BYBRAZIER photograph _PMD0096",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0098",
+    "preview": "revisions/_PMD0098-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0098.jpg",
+    "alt": "BYBRAZIER photograph _PMD0098",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "_PMD0100-Edit",
+    "preview": "revisions/_PMD0100-Edit-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0100-Edit.jpg",
+    "alt": "BYBRAZIER photograph _PMD0100-Edit",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
     "id": "_PMD0114",
     "preview": "preview-_PMD0114.jpg",
     "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-originals/_PMD0114.jpg",

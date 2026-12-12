@@ -1,4 +1,4 @@
-import { photos } from './photos.js?v=range-selection';
+import { photos } from './photos.js?v=revised-exports';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
@@ -19,7 +19,7 @@ const savedIds = new Set(Array.isArray(saved) ? saved : []);
 const favorites = new Set(photos.map(({ id }) => id).filter(id => savedIds.has(id)));
 const highlightIds = [
   coverPhoto?.id,
-  '_PMD9818',
+  '_PMD0085',
   '_PMD0142',
   'film-scan11',
   '_PMD9803',
