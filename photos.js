@@ -747,6 +747,51 @@ export const photos = [
     "group": "green"
   },
   {
+    "id": "IMG_8065",
+    "preview": "stair-revisions/IMG_8065-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-stair-revisions/IMG_8065.JPG",
+    "alt": "BYBRAZIER green cardigan stair portrait 8065",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "IMG_8066",
+    "preview": "stair-revisions/IMG_8066-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-stair-revisions/IMG_8066.JPG",
+    "alt": "BYBRAZIER green cardigan stair portrait 8066",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "IMG_8067",
+    "preview": "stair-revisions/IMG_8067-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-stair-revisions/IMG_8067.JPG",
+    "alt": "BYBRAZIER green cardigan stair portrait 8067",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "IMG_8068",
+    "preview": "stair-revisions/IMG_8068-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-stair-revisions/IMG_8068.JPG",
+    "alt": "BYBRAZIER green cardigan stair portrait 8068",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
+    "id": "IMG_8069",
+    "preview": "stair-revisions/IMG_8069-preview.jpg",
+    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-stair-revisions/IMG_8069.JPG",
+    "alt": "BYBRAZIER green cardigan stair portrait 8069",
+    "width": 767,
+    "height": 1150,
+    "group": "green"
+  },
+  {
     "id": "_PMD9892",
     "preview": "dropbox-preview-_PMD9892.jpg",
     "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9892.jpg",
