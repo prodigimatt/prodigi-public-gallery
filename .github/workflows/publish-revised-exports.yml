@@ -1,0 +1,29 @@
+name: Publish BYBRAZIER revised exports
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-revised-exports.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ba2b856a66d351064b2de6cb96bc82745d7da45
+      - name: Verify and publish revised JPEGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat revision-source/part-* > revisions.zip
+          echo "5c954354fdc785ecb11a38f8e93354b729c60d958041a79b5a128c15c3889ace  revisions.zip" | sha256sum --check
+          unzip -tq revisions.zip
+          unzip -oq revisions.zip -d revised
+          test "$(find revised -name '*.jpg' | wc -l)" -eq 17
+          if ! gh release view bybrazier-revisions --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create bybrazier-revisions --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "BYBRAZIER Revised Originals" --latest=false --notes "Full-resolution revised exports for BYBRAZIER."
+          fi
+          gh release upload bybrazier-revisions revised/*.jpg --repo "$GITHUB_REPOSITORY" --clobber
