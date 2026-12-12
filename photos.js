@@ -756,69 +756,6 @@ export const photos = [
     "group": "green"
   },
   {
-    "id": "_PMD9861",
-    "preview": "dropbox-preview-_PMD9861.jpg",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9861.jpg",
-    "alt": "BYBRAZIER photograph _PMD9861",
-    "width": 766,
-    "height": 1150,
-    "group": "green"
-  },
-  {
-    "id": "_PMD9867",
-    "preview": "dropbox-preview-_PMD9867.jpg",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9867.jpg",
-    "alt": "BYBRAZIER photograph _PMD9867",
-    "width": 766,
-    "height": 1150,
-    "group": "green"
-  },
-  {
-    "id": "_PMD9873-2",
-    "preview": "dropbox-preview-_PMD9873-2.jpg",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9873-2.jpg",
-    "alt": "BYBRAZIER photograph _PMD9873-2",
-    "width": 766,
-    "height": 1150,
-    "group": "green"
-  },
-  {
-    "id": "_PMD9873",
-    "preview": "dropbox-preview-_PMD9873.jpg",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9873.jpg",
-    "alt": "BYBRAZIER photograph _PMD9873",
-    "width": 766,
-    "height": 1150,
-    "group": "green"
-  },
-  {
-    "id": "_PMD9878-2",
-    "preview": "dropbox-preview-_PMD9878-2.jpg",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9878-2.jpg",
-    "alt": "BYBRAZIER photograph _PMD9878-2",
-    "width": 766,
-    "height": 1150,
-    "group": "green"
-  },
-  {
-    "id": "_PMD9878",
-    "preview": "dropbox-preview-_PMD9878.jpg",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9878.jpg",
-    "alt": "BYBRAZIER photograph _PMD9878",
-    "width": 767,
-    "height": 1150,
-    "group": "green"
-  },
-  {
-    "id": "_PMD9890",
-    "preview": "dropbox-preview-_PMD9890.jpg",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9890.jpg",
-    "alt": "BYBRAZIER photograph _PMD9890",
-    "width": 766,
-    "height": 1150,
-    "group": "green"
-  },
-  {
     "id": "_PMD9892",
     "preview": "dropbox-preview-_PMD9892.jpg",
     "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-dropbox/_PMD9892.jpg",

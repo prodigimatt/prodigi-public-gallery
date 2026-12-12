@@ -1,4 +1,4 @@
-import { photos } from './photos.js?v=restored-originals';
+import { photos } from './photos.js?v=stair-selection';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
@@ -22,7 +22,7 @@ const highlightIds = [
   '_PMD0085-Edit',
   '_PMD0142',
   'film-scan11',
-  '_PMD9867',
+  '_PMD9803',
   '_PMD9897',
   '_PMD0326',
   '_PMD0200',
