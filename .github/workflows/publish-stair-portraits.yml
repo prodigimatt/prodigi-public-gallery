@@ -1,0 +1,29 @@
+name: Publish BYBRAZIER stair portraits
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-stair-portraits.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 853cb8978d7449b0475336f7607299ee4ad81010
+      - name: Verify and publish original JPEGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat stair-source/part-* > originals.zip
+          echo "14874469141ad9b4271cbb764260b71d6eed08503757ffda7ed8b6808f06f7b8  originals.zip" | sha256sum --check
+          unzip -tq originals.zip
+          unzip -oq originals.zip -d originals
+          test "$(find originals -name '*.JPG' | wc -l)" -eq 5
+          if ! gh release view bybrazier-stair-revisions --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create bybrazier-stair-revisions --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "BYBRAZIER Revised Stair Portraits" --latest=false --notes "Five full-resolution revised portraits."
+          fi
+          gh release upload bybrazier-stair-revisions originals/*.JPG --repo "$GITHUB_REPOSITORY" --clobber
