@@ -1,4 +1,4 @@
-import { photos } from './photos.js?v=revised-exports';
+import { photos } from './photos.js?v=photo-selection';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');

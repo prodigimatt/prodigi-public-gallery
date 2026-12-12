@@ -126,15 +126,6 @@ export const photos = [
     "group": "green"
   },
   {
-    "id": "_PMD0081-Edit",
-    "preview": "revisions/_PMD0081-Edit-preview.jpg",
-    "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0081-Edit.jpg",
-    "alt": "BYBRAZIER photograph _PMD0081-Edit",
-    "width": 767,
-    "height": 1150,
-    "group": "green"
-  },
-  {
     "id": "_PMD0082-Edit",
     "preview": "revisions/_PMD0082-Edit-preview.jpg",
     "original": "https://github.com/prodigimatt/prodigi-public-gallery/releases/download/bybrazier-revisions/_PMD0082-Edit.jpg",
