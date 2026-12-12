@@ -1,4 +1,4 @@
-import { photos } from './photos.js?v=stair-selection';
+import { photos } from './photos.js?v=stair-clean';
 
 const get = (id) => document.getElementById(id);
 const gallery = get('photos');
